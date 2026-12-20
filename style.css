@@ -1,0 +1,398 @@
+:root {
+    font-size: 62.5%;
+    --primary-color: #64152F;
+    --primary-dark-color: #421020;
+
+    --background-color: #FFF5EF;
+    --background-secondary-color: #EAD5D0;
+
+    --gold-color: #D6A653;
+
+    --text-color: #493a38;
+    --text-color: #806D68;
+
+    --font-heading: "Cormorant Garamond", serif;
+    --font-body: "Poppins", sans-serif;
+
+    --small-radius: 6px;
+    --large-radius: 20px;
+    --round-radius: 999px;
+
+    --font-size-sm: 0.8rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.2rem;
+    --font-size-vlg: 1.5rem; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    height: 100vh;
+    gap: 30px;
+    grid-template-areas: 
+    'header'
+    'hero'
+    'layanan'
+    'koleksi'
+    'tentang'
+    'testimoni'
+    'footer';
+    font-family: var(--font-body);
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    text-align: center;
+    font-size: var(--font-size-md);
+}
+
+body::-webkit-scrollbar, .koleksi-images::-webkit-scrollbar {
+    display: none;
+}
+
+a, li {
+    text-decoration: none;
+    color: black;
+}
+
+p:not(#logo p, #footer p) {
+    color: black;
+}
+
+#header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 10px;
+    height: 7vh;
+    font-family: var(--font-heading);
+    background-color: var(--background-secondary-color);
+}
+
+#logo {
+    font-weight: bold;
+}
+
+#nav-bar {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 0.5rem;
+    transition: all ease-in-out 0.2s;
+    font-size: var(--font-size-lg);
+}
+
+.nav-link:hover {
+    border-bottom: 1px solid black;
+    transform: scale(1.1);
+}
+
+.contact {
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    background-color: var(--primary-dark-color);
+    color: var(--background-color);
+    transition: all ease-in-out 0.2s;
+}
+
+.contact:hover {
+    transform: scale(1.1);
+}
+
+.contact-link img {
+    width: 100%;
+    height: 100%;
+    color: var(--background-color);
+}
+
+
+#hero {
+    grid-area: hero;
+    display: grid;
+    height: 500px;
+    place-items: start;
+    background-image: url(afifa.svg);
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
+}
+
+#hero-text {
+    display: grid;
+    place-items: center;
+    font-size: var(--font-size-vlg);
+    background-color: #EAD5D0f3;
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 55%,
+        transparent 100%
+    );  
+    height: 200px;
+    padding: 5%;
+}
+
+.garis::before, .garis::after {
+    content: " ————— ";
+    color: var(--gold-color)
+}
+
+#layanan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 260px;
+    gap: 20px;
+    padding: 20px;
+    background-image: url(curtain.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+
+.list-layanan {
+    display: grid;
+    place-items: center;
+    height: 100px;
+    font-size: var(--font-size-lg);
+    background-color: var(--background-color);
+    box-shadow: 0 0 5px var(--primary-color);
+    border-radius: var(--small-radius);
+}
+
+#koleksi {
+    font-size: var(--font-size-vlg);
+    width: 100%;
+    height: 400px;
+    background-color: var(--background-secondary-color);
+    padding-top: 20px;
+    border-radius: 25px 25px 5px 5px;
+}
+
+.koleksi-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 95%;
+    height: 300px;
+    margin: 30px auto;
+    padding: 20px;
+    overflow: auto;
+    background-color: var(--gold-color);
+    border: 3px solid var(--primary-color);
+    border-radius: 25px;
+    transition: all ease-in-out 0.2s;
+}
+
+.koleksi-images:hover {
+    transform: scale(1.03);
+}
+
+.koleksi-images img {
+    width: 80vw;
+    height: 100vh;
+    border: 5px solid var(--background-color);
+    border-radius: var(--small-radius);
+}
+
+#tentang {
+    display: grid;
+    background-color: var(--background-secondary-color);
+    padding: 5px 0;
+    border-top-left-radius: 30px;
+    height: 500px;
+}
+
+#tentang-image {
+    width: 100%;
+    height: 200px;
+}
+
+#tentang-image img {
+    width: 100vw;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 40px;
+    border-bottom-right-radius: 90px;
+    border: 5px solid var(--background-color);
+}
+
+#tentang-text {
+    background-color: var(--background-color);
+    background-image: url(flower2.png);
+    background-size: 50%;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    padding: 10px;
+    width: 100%;
+    height: 250px;
+    margin: 0 auto;
+    line-height: 2.5rem;
+    font-size: var(--font-size-vlg);
+    text-align: left;
+    border-radius: var(--large-radius);
+}
+
+#tentang-text h2 {
+    text-align: center;
+}
+
+#tentang-text p{
+    text-align: justify;
+    margin: 15px 0;
+}
+
+#tentang-text ul li {
+    list-style: none;
+    margin: 10px 0 10px 20px;
+}
+
+#tentang-text ul li::before {
+    content: " ✔ ";
+    color: var(--background-color);
+    background-color: var(--primary-color);
+    margin-right: 10px;
+    padding: 3px;
+    border-radius: 50%;
+}
+
+#testimoni {
+    font-size: var(--font-size-vlg);
+    background-image: url(curtain.png);
+    background-size: 100%;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 200px;
+    background-color: var(--background-secondary-color);
+    padding-top: 10px;
+}
+
+#testimoni h2:first-of-type {
+    font-size: var(--font-size-md);
+    font-weight: bold;
+}
+
+.profile {
+    margin: 20px auto;
+    width: 90%;
+    height: 50px;
+    border-radius: var(--round-radius);
+    font-size: var(--font-size-md);
+    text-align: left;
+    padding: 5px 10px;
+    line-height: 1.1rem;
+    background-color: var(--background-color);
+}
+
+.profile-image {
+    width: 35px;
+    height: 25px;
+    float: left;
+    margin: 0 10px;
+}
+
+.profile-image img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.corner {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#footer {
+    background-image: url(bg-flower.png);
+    background-position: center;
+    background-size: cover;
+    color: var(--background-color);
+    font-size: var(--font-size-lg);
+    height: 80px;
+    line-height: 1.5rem;
+}
+
+#footer h2 {
+    border-bottom: 1px solid var(--gold-color);
+    width: 50%;
+    margin: 10px auto;
+}
+
+#footer a {
+    color: var(--background-color);
+}
+
+@media screen and (min-width:580px) {
+
+    :root {
+        --font-size-md: 1.3rem;
+        --font-size-lg: 1.5rem;
+        --font-size-vlg: 1.8rem;
+    }
+
+    .contact {
+        width: 40px;
+        height: 40px;
+    }
+
+    #hero {
+        height: 700px;
+    }
+
+    #hero-text {
+        height: 260px;
+        padding: 10%;
+    }
+
+    #layanan {
+        height: 400px;
+    }
+
+    .list-layanan {
+        height: 150px;
+    }
+
+    #koleksi {
+        height: 600px;
+    }
+
+    .koleksi-images {
+        width: 90%;
+        height: 450px;
+    }
+
+    #tentang {
+        height: 600px;
+    }
+
+    #tentang-text {
+        padding: 30px;
+        height: 300px;
+        line-height: 3rem;
+    }
+
+    #testimoni {
+        height: 300px;
+        padding: 30px;
+    }
+
+    .profile {
+        height: 60px;
+        padding: 20px auto;
+    }
+
+    #footer {
+        height: 100px;
+        line-height: 2rem;
+    }
+}
